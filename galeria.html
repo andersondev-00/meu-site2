@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Galeria De Artes Visuais</title>
+ <link rel="stylesheet" href="C:\Users\Family\Desktop\A7.index\galeria.css"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+</head>
+
+<div class="background">
+  <div class="background-overlay"></div>
+</div>
+<body>
+
+  <div class="galeria">
+    <img src="Fotos-arte-geometrica-vibrante-cores-contraste.webp" alt="Obra 1">
+    <img src="image-114.png" alt="Obra 2">
+    <img src="7.JPG" alt="Obra 3">
+    <img src="Fotos-pintura-abstrata-vibrante-geometrica.webp" alt="Obra 4">
+    <img src="cultura-visual-por-que-es-tan-importante.png" alt="Obra 5">
+    <img src="tipos-de-arte-og.webp" alt="Obra 6">
+    <img src="ilustracion-colorida-ojo-humano_692702-12572.jpg" alt="Obra 7">
+    <img src="99998383-visitors-attend-the-press-presentation-of-the-immersive-exhibition-of-dutch-artist-vinc.webp" alt="Obra 8">
+    <img src="charming.jpg" alt="Obra 9">
+    <img src="arte-y-cultura.png" alt="Obra 10">
+    <img src="arte.jpg" alt="Obra 11">
+    <img src="artes-visuais.webp" alt="Obra 12">
+  </div>
+
+  <!-- Modal para ver imagem maior -->
+  <div class="modal" id="modal">
+    <span class="fechar" id="fechar">&times;</span>
+    <img id="modalImg" src="" alt="">
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const fechar = document.getElementById('fechar');
+
+    document.querySelectorAll('.galeria img').forEach(img => {
+      img.addEventListener('click', () => {
+        modal.style.display = 'flex';
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+      });
+    });
+
+    fechar.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>
+
